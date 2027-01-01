@@ -86,3 +86,13 @@ add_executable(FitnessFunctionTests
 )
 
 target_include_directories(FitnessFunctionTests PRIVATE include)
+# =====================================
+# GENETIC ALGORITHM TESTS
+# =====================================
+
+add_executable(GeneticAlgorithmTests
+    tests/GeneticAlgorithmTests.cpp
+    src/GeneticAlgorithm.cpp
+)
+
+target_include_directories(GeneticAlgorithmTests PRIVATE include)

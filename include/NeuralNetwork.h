@@ -24,4 +24,6 @@ public:
     std::vector<float> FeedForward(
         const std::vector<float>& inputs
     );
+    std::vector<float> GetWeights() const;
+    void SetWeights(const std::vector<float>& weights);
 };

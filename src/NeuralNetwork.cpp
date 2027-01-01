@@ -54,7 +54,6 @@ std::vector<float> NeuralNetwork::FeedForward(
     const std::vector<float>& inputs
 ) {
 
-    // Validate input size
     if (inputs.size() != INPUT_SIZE) {
         throw std::invalid_argument("Neural network requires 6 inputs");
     }
@@ -95,4 +94,73 @@ std::vector<float> NeuralNetwork::FeedForward(
     outputs[1] = Sigmoid(throttleSum);
 
     return outputs;
+}
+
+// Extract all 74 parameters into a single vector
+std::vector<float> NeuralNetwork::GetWeights() const {
+
+    std::vector<float> weights;
+    weights.reserve(74);
+
+    // 1. Input-to-hidden weights: 48
+    for (const auto& neuron : weightsInputHidden) {
+        for (float weight : neuron) {
+            weights.push_back(weight);
+        }
+    }
+
+    // 2. Hidden biases: 8
+    for (float bias : biasHidden) {
+        weights.push_back(bias);
+    }
+
+    // 3. Hidden-to-output weights: 16
+    for (const auto& neuron : weightsHiddenOutput) {
+        for (float weight : neuron) {
+            weights.push_back(weight);
+        }
+    }
+
+    // 4. Output biases: 2
+    for (float bias : biasOutput) {
+        weights.push_back(bias);
+    }
+
+    return weights;
+}
+
+// Restore all 74 parameters from a vector
+void NeuralNetwork::SetWeights(const std::vector<float>& weights) {
+
+    if (weights.size() != 74) {
+        throw std::invalid_argument(
+            "Neural network requires exactly 74 parameters"
+        );
+    }
+
+    std::size_t index = 0;
+
+    // 1. Input-to-hidden weights: 48
+    for (auto& neuron : weightsInputHidden) {
+        for (float& weight : neuron) {
+            weight = weights[index++];
+        }
+    }
+
+    // 2. Hidden biases: 8
+    for (float& bias : biasHidden) {
+        bias = weights[index++];
+    }
+
+    // 3. Hidden-to-output weights: 16
+    for (auto& neuron : weightsHiddenOutput) {
+        for (float& weight : neuron) {
+            weight = weights[index++];
+        }
+    }
+
+    // 4. Output biases: 2
+    for (float& bias : biasOutput) {
+        bias = weights[index++];
+    }
 }
