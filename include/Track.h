@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include "raylib.h"
@@ -39,14 +38,22 @@ public:
 
     // Constructor
     explicit Track(std::uint32_t seed);
+
     bool IsValid() const;
     bool IsOnRoad(Vector2 point) const;
+
     float GetRayDistance(
         Vector2 origin,
         Vector2 direction,
         float maxRange
     ) const;
+
     // Render the track
     void Draw() const;
+
+    // Starting position
     Vector2 GetStartPosition() const;
+
+    // Read-only access to the centreline
+    const std::vector<Vector2>& GetCenterline() const;
 };

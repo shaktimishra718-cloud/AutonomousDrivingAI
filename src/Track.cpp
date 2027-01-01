@@ -538,3 +538,6 @@ float Track::GetRayDistance(
 Vector2 Track::GetStartPosition() const {
     return centerline.front();
 }
+const std::vector<Vector2>& Track::GetCenterline() const {
+    return centerline;
+}

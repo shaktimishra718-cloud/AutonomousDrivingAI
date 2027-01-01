@@ -26,6 +26,9 @@ add_executable(AutonomousDrivingAI
     src/Vehicle.cpp
     src/Sensor.cpp
     src/NeuralNetwork.cpp
+    src/GeneticAlgorithm.cpp
+    src/Simulation.cpp
+    src/ProgressTracker.cpp
 )
 
 target_include_directories(AutonomousDrivingAI
@@ -52,6 +55,19 @@ target_include_directories(TrackTests
 target_link_libraries(TrackTests
     PRIVATE raylib
 )
+# =====================================
+# Progress Tracker Tests
+# =====================================
+
+add_executable(ProgressTrackerTests
+    tests/ProgressTrackerTests.cpp
+    src/ProgressTracker.cpp
+    src/Track.cpp
+)
+
+target_include_directories(ProgressTrackerTests PRIVATE include)
+
+target_link_libraries(ProgressTrackerTests PRIVATE raylib)
 
 # =====================================
 # NEURAL NETWORK TESTS
