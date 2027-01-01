@@ -29,6 +29,7 @@ add_executable(AutonomousDrivingAI
     src/GeneticAlgorithm.cpp
     src/Simulation.cpp
     src/ProgressTracker.cpp
+    src/FitnessFunction.cpp
 )
 
 target_include_directories(AutonomousDrivingAI
@@ -48,15 +49,11 @@ add_executable(TrackTests
     src/Track.cpp
 )
 
-target_include_directories(TrackTests
-    PRIVATE include
-)
+target_include_directories(TrackTests PRIVATE include)
+target_link_libraries(TrackTests PRIVATE raylib)
 
-target_link_libraries(TrackTests
-    PRIVATE raylib
-)
 # =====================================
-# Progress Tracker Tests
+# PROGRESS TRACKER TESTS
 # =====================================
 
 add_executable(ProgressTrackerTests
@@ -66,7 +63,6 @@ add_executable(ProgressTrackerTests
 )
 
 target_include_directories(ProgressTrackerTests PRIVATE include)
-
 target_link_libraries(ProgressTrackerTests PRIVATE raylib)
 
 # =====================================
@@ -78,6 +74,15 @@ add_executable(NeuralNetworkTests
     src/NeuralNetwork.cpp
 )
 
-target_include_directories(NeuralNetworkTests
-    PRIVATE include
+target_include_directories(NeuralNetworkTests PRIVATE include)
+
+# =====================================
+# FITNESS FUNCTION TESTS
+# =====================================
+
+add_executable(FitnessFunctionTests
+    tests/FitnessFunctionTests.cpp
+    src/FitnessFunction.cpp
 )
+
+target_include_directories(FitnessFunctionTests PRIVATE include)
